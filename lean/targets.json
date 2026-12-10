@@ -24,6 +24,30 @@
           "value": "该问题检验取消受控访问后，受控查询模型中的最优上界能否继续成立，同时要求同一个电路对所有满足谱承诺的预言机一致实现指定分支上的分数演化。"
         }
       },
+      "review": {
+        "boundary_cases": "The spectral lower endpoint δ is included and 2π is excluded. The parameter endpoints are strict, while zero queries and a one-dimensional workspace are allowed.",
+        "correspondence": {
+          "conclusion": "There is one positive real constant and, for each parameter tuple, a fixed finite ordinary-query circuit meeting the count and full-output error bounds for every promised oracle.",
+          "correspondence": "The ordered finite fold supplies the fixed circuit product. Successful places the pointwise channel bound after the oracle and spectral premises, implementing the supremum bound in Definition 3.",
+          "definitions": "Definitions 1–3 supply the fixed circuit, promised branch and uniform success. Equation (B2) initializes all workspace registers and keeps them in the output channel.",
+          "hypotheses": "The parameters are strictly inside the ranges in Theorem 1, and dimension is positive. The logarithm is Hermitian and its spectrum is contained in the half-open promised interval.",
+          "reviewer": "site-review-gXni9DVhVghaAo1ar1q-06mXVp3U3bOhKs0T5xl059w",
+          "scope": "The formal target is the positive answer for fixed ordinary queries, with Definition 3 accuracy and the full output. The other three questions in Section V have separate coordinates and remain outside this target.",
+          "source_statement": "The unnumbered “Uncontrolled access” paragraph in Section V, page 7, asks whether the matching upper bound survives without controlled access. Theorem 1 Eq. (6) supplies that upper bound."
+        },
+        "dependencies": "The target uses Mathlib matrix exponentials, spectra, finite unitary groups and positive matrix square roots, plus explicit matrix-map tensoring and conjugation. The upstream refutation is a separate cited dependency of the solution.",
+        "domains": "The input space is a positive finite-dimensional complex Hilbert space. A finite workspace of dimension m+1 includes every positive workspace dimension, with natural N indexing query slots.",
+        "evidence": {
+          "audit_sha256": "d708a4d889c82561f6307ff306395a65ab646dac82c8f4531af1e8589fef6c38",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d8ab7cb5bc9fa21b760ac15682e17d2133a14cac68f9e184be9017420a08f9c"
+        },
+        "nonvacuity": "The supplied comparison uses d=2, t=δ=1/2 and ε=1/4. Both diagonal logarithms with phases π/2 and 3π/2 meet the spectral promise.",
+        "preparer": "site-publication-341507a47d3c28c1ef44530ee592d5f76e7aecdd",
+        "reviewer": "site-review-gXni9DVhVghaAo1ar1q-06mXVp3U3bOhKs0T5xl059w",
+        "source_sha256": "1c6a7747d8db5d8618e449817363042a5a43de05680351243f98c5c0407444fb",
+        "target_digest": "09346a1ff1809d006ae941d053c9adeb2325878630ba723fa1b601af0bd0bd5e"
+      },
       "source": {
         "authors": [
           "Anthony Yuezhang Liu",
@@ -38,7 +62,7 @@
         "revision": "341507a47d3c28c1ef44530ee592d5f76e7aecdd",
         "sha256": "1c6a7747d8db5d8618e449817363042a5a43de05680351243f98c5c0407444fb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "09346a1ff1809d006ae941d053c9adeb2325878630ba723fa1b601af0bd0bd5e"
     }
   }
