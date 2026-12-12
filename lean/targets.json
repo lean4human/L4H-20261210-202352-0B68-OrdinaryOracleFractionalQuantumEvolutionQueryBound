@@ -35,11 +35,11 @@
         "locator": "Section V, p. 7, unnumbered paragraph “Uncontrolled access”. See Theorem 1, Definitions 1–3, and Appendix B, Eq. (B2), for the bound and the model.",
         "path": "README.md",
         "prior_credit": "Liu, Wesołowski, Thompson, Gu and Pira pose the uncontrolled-access question. The controlled-query benchmark is due to Gilyén, Su, Low and Wiebe. The spectral convention follows Motlagh and Wiebe. The source cites Araújo, Feix, Costa and Brukner and Gavorová, Seidel and Touati for earlier control obstructions. The cited Trureturing theorem uses global-phase insensitivity to refute the uniform bound for the prescribed fractional branch.",
-        "revision": "341507a47d3c28c1ef44530ee592d5f76e7aecdd",
-        "sha256": "1c6a7747d8db5d8618e449817363042a5a43de05680351243f98c5c0407444fb"
+        "revision": "d560e16b899fc72f48277747963ad9ab595851f7",
+        "sha256": "0a13eeee72252a22fb062c0bf6470bdd50db1d62017a88dcba3a576056c50ce6"
       },
       "state": "preparing",
-      "target_digest": "09346a1ff1809d006ae941d053c9adeb2325878630ba723fa1b601af0bd0bd5e"
+      "target_digest": "db0e8245f9b419cf8f2691a57bc3c0a6619cc9f960dd510111088c666beb01dc"
     }
   }
 }
