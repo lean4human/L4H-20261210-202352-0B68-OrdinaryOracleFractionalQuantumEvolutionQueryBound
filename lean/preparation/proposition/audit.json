@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict numerical endpoints are retained. Zero is allowed for the query count and for the workspace parameter.",
+      "clause": "uniform-circuit-quantifiers",
+      "conclusion": "The target conjoins the resource bound and uniform success for one fixed circuit at each parameter triple and dimension.",
+      "definitions": "The natural workspace parameter gives dimension one plus that parameter, and the natural query count indexes a list of signed calls and one more unitary gate.",
+      "dependencies": "The top-level statement delegates the ordinary circuit and error semantics to the defined successful circuit predicate.",
+      "hypotheses": "The strict time and gap intervals and the positive tolerance below one half are precisely the ranges in Theorem One. The system has positive finite dimension.",
+      "nonvacuity": "The chosen ranges contain one half for both time and gap, one quarter for tolerance, and system dimension two.",
+      "quantifiers": "A single positive real constant precedes every parameter triple and dimension. The finite circuit witnesses precede the universal quantification over admissible oracles and logarithms.",
+      "scope_and_credit": "Section Five supplies the original question by Liu, Wesołowski, Thompson, Gu and Pira. Theorem One supplies its controlled benchmark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero queries the left side is zero. The tolerance range makes the logarithmic factor positive.",
+      "clause": "query-count-upper-bound",
+      "conclusion": "The inequality is an upper bound on the query count. Its constant is independent of time, gap, tolerance and dimension.",
+      "definitions": "The natural query count is cast to a real and compared with the universal constant times the inverse gap and the natural logarithm of the inverse tolerance.",
+      "dependencies": "Real inversion and Real.log implement the reciprocal and natural logarithm from Equation Six of the primary paper.",
+      "hypotheses": "Strictly positive gap and tolerance make the reciprocals well defined in the intended real arithmetic. The tolerance is less than one half.",
+      "nonvacuity": "Every admissible gap and tolerance gives a finite positive product for every positive real query constant.",
+      "quantifiers": "The bound holds for the same selected query count and fixed circuit that must pass uniform success at the supplied parameters.",
+      "scope_and_credit": "The benchmark is Theorem One of the primary paper, based on the construction of Gilyén, Su, Low and Wiebe.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sign family is empty at zero queries. Both signs are permitted at any existing slot.",
+      "clause": "ordinary-signed-slots",
+      "conclusion": "Each slot applies exactly one ordinary signed call on the system and the identity on the workspace.",
+      "definitions": "The Boolean true selects conjugate transpose and false selects the unitary itself. Kronecker multiplication with the workspace identity extends the call to the complete circuit space.",
+      "dependencies": "The implementation uses matrix adjoint and Kronecker product over the finite complex spaces from Definition One.",
+      "hypotheses": "A Hermitian logarithm and its exponential make the oracle unitary, so its conjugate transpose represents its inverse.",
+      "nonvacuity": "There are available oracle matrices, including the exponential of the imaginary multiple of the gap times the identity.",
+      "quantifiers": "Each query sign is chosen as part of the fixed circuit before an admissible oracle matrix is supplied.",
+      "scope_and_credit": "Section Five explicitly names access to the unitary and its adjoint. The controlled form in Definition One gives the slots to be replaced.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty fold returns the first gate. Workspace dimension one provides a valid trivial ancilla.",
+      "clause": "fixed-gates-and-ordered-product",
+      "conclusion": "The accumulated ordered product is the circuit operator on the joint system and workspace.",
+      "definitions": "The natural-index fold starts at the first gate and at each step multiplies the accumulated product on the left by the current signed query and then by its following gate.",
+      "dependencies": "The fold uses the ascending natural indices of the fixed slots. The successor gate index is in the gate family.",
+      "hypotheses": "The gates are unitary on the tensor product of the finite workspace and the system, and slot signs lie in the two-element Boolean type.",
+      "nonvacuity": "Identity gates are available in every dimension and the sign sequence can be chosen whether the slot set is empty or inhabited.",
+      "quantifiers": "There are exactly as many fixed signs as calls and one more fixed gate. The same gate and sign data are used for every admissible pair.",
+      "scope_and_credit": "Definition One and Appendix A supply the fixed ordered slots and oracle independence. Section Five supplies the ordinary access substitution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality case at the gap is included. An eigenvalue at two pi is excluded.",
+      "clause": "hermitian-spectral-promise",
+      "conclusion": "Each oracle together with an admissible logarithm is an instance on which the same success inequality must hold.",
+      "definitions": "The oracle is the matrix exponential of the imaginary unit times the Hermitian logarithm. Real spectral membership expresses its real eigenvalue condition.",
+      "dependencies": "The spectral and exponential notation corresponds to Definitions Two and Three and the endpoints described in Figure Two.",
+      "hypotheses": "The logarithm is Hermitian, its spectrum is bounded below by the gap, and each spectral point is strictly below two pi.",
+      "nonvacuity": "The scalar logarithm given by the gap times the identity is Hermitian and meets the promised branch.",
+      "quantifiers": "For each fixed circuit, both the unitary matrix and its logarithm are universally quantified. The spectral condition is checked at every real spectral point.",
+      "scope_and_credit": "The primary paper follows the spectral convention of Motlagh and Wiebe. The ordinary query substitution retains that branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The workspace basis zero exists at every allowed workspace dimension, including dimension one and zero oracle calls.",
+      "clause": "initialized-full-output",
+      "conclusion": "The maps compared take a system input into matrices on the full workspace and system output, with the ideal workspace initialized.",
+      "definitions": "The coordinate condition inserts the system vector at workspace basis zero. The two conjugations use the circuit times that embedding and the embedding times the ideal exponential.",
+      "dependencies": "The initialization is Equation B Two of Appendix B. Conjugation multiplies an input on the left by its isometry and on the right by its adjoint.",
+      "hypotheses": "The circuit acts on the joint workspace and system space, and the system logarithm is Hermitian so its fractional exponential is unitary.",
+      "nonvacuity": "A system basis vector maps to the tensor of workspace basis zero with that system basis vector.",
+      "quantifiers": "For each circuit and oracle pair there is one fixed initialization embedding, used in both the implemented and ideal channel.",
+      "scope_and_credit": "Definition Three and Appendix B of the primary paper fix the full-output channel comparison through the isometric embedding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the error threshold is permitted. The promised spectral interval remains left closed and right open.",
+      "clause": "uniform-channel-error",
+      "conclusion": "The full-output channel difference has unhalved diamond norm at most the input tolerance.",
+      "definitions": "The error is the diamond norm of implemented minus ideal initialized channel. The fractional time multiplies the imaginary unit in the matrix exponential of the same logarithm.",
+      "dependencies": "The Lean predicate uses the initialized conjugation maps and their ordinary linear-map difference with the specified diamond norm.",
+      "hypotheses": "The pair satisfies the exponential, Hermitian and real-spectral conditions, and the positive real tolerance is compared through its extended nonnegative embedding.",
+      "nonvacuity": "The admissible logarithm family is populated in every positive dimension and the supremum over pairs expresses worst-case accuracy.",
+      "quantifiers": "The single circuit must meet the same tolerance for each promised pair. Universal pointwise bounds are equivalent to the bound on the supremum over those pairs in Equation Five.",
+      "scope_and_credit": "The success condition comes from Definition Three and Equation Five, with the initialized outputs detailed in Appendix B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive input dimension gives a reference of positive dimension. Zero output difference contributes zero through the specified nonnegative real embedding.",
+      "clause": "unhalved-stabilized-diamond-norm",
+      "conclusion": "The supremum gives the unhalved distance in nonnegative extended reals. Both channels retain the full workspace output.",
+      "definitions": "The tensor map is formed in matrix-unit bases with product indices reordered. It acts as the channel difference on the system and as identity on the reference. The trace norm takes the real part of the trace of the positive square root of the adjoint times the matrix.",
+      "dependencies": "Mathlib supplies tensor-product bases, matrix reindexing, positive semidefiniteness and the functional-calculus square root. The extended real supremum records all trace-norm values.",
+      "hypotheses": "The two initialized isometries induce channels, so their difference is Hermiticity preserving and the density-matrix form of the stabilized diamond norm applies.",
+      "nonvacuity": "A rank-one density on any basis vector of the system and reference meets the positivity and unit trace requirements.",
+      "quantifiers": "For each channel difference the supremum ranges over all positive semidefinite trace-one matrices on the input and an input-sized reference.",
+      "scope_and_credit": "Definition Three uses the diamond norm and Appendix B identifies the induced channels. The stabilized density formula uses the standard channel-difference convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cited refutation uses time and gap one half, tolerance one quarter and dimension two, all within the fixed parameter domain.",
+      "clause": "original-question-and-direction",
+      "conclusion": "The frozen statement takes the positive existence direction of the question. The pinned result has type the negation of the corresponding claim.",
+      "definitions": "Ordinary access is the direct signed call specified by the uncontrolled access paragraph. The target uses the prescribed fractional branch and full output error.",
+      "dependencies": "The original question is the quoted sentence on page seven, and the Lean declarations give separate names to the positive target and the prior refutation.",
+      "hypotheses": "The assumptions are those of the controlled benchmark and success definition, with only the query slot operation changed to ordinary access.",
+      "nonvacuity": "The pinned counterexample uses two admissible oracles and a common admissible input within the stated uniform family.",
+      "quantifiers": "The target places existence of the upper-bound circuit under all choices of parameters and dimension, as the uniform benchmark requires.",
+      "scope_and_credit": "The five primary-paper authors receive question credit. The stored prior solution cites the fixed Trureturing declaration for the full negative answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c97d770648410f398fb6dd447caf7233d130c0b78bf75ddc066308e1a528aa6",
+  "repository": "lean4human/L4H-20261210-202352-0B68-OrdinaryOracleFractionalQuantumEvolutionQueryBound",
+  "reviewer_operation": "site-review-Ld1M1p-v3urLWlAr0xctvCJ2uAU9imlJom0o7vQjGRU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The unnumbered uncontrolled access question asks whether the matching upper bound survives ordinary calls. Theorem One fixes the rate and parameter ranges. Definitions One through Three and Appendix B fix the circuit, promised branch and output distance. The clauses account for the universal constant, all inputs and parameters, the fixed oracle-independent gates and signs, the circuit order and empty product, the spectral and unitary relation, initialization, full output comparison, and its unhalved diamond norm. The positive proposition and the separately cited refutation have the same scope.",
+  "source_digest": "0a13eeee72252a22fb062c0bf6470bdd50db1d62017a88dcba3a576056c50ce6",
+  "target_id": "proposition"
+}

@@ -1,0 +1,127 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 1 gives a uniform query upper bound with controlled access. With ordinary access, does there exist a real constant $C>0$ such that, for every $0<t<1$, $0<\\delta<1$, $0<\\varepsilon<1/2$ and positive integer $d$, there are nonnegative integers $m,N$ and a fixed ordinary-query circuit meeting both requirements below?",
+      "id": "uniform-circuit-quantifiers",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ (t δ ε : ℝ), 0 < t → t < 1 → 0 < δ → δ < 1 → 0 < ε → ε < 1 / 2 →\n      ∀ d : ℕ, 0 < d →\n        ∃ (m N : ℕ)\n          (W : Fin (N + 1) → Matrix.unitaryGroup (Fin (m + 1) × Fin d) ℂ)\n          (negative : Fin N → Bool),\n          (N : ℝ) ≤ C * (δ⁻¹ * Real.log (ε⁻¹)) ∧\n            OrdinaryFractionalEvolution.Successful W negative t δ ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The query count satisfies\n$$\nN\\le C\\,\\delta^{-1}\\log(1/\\varepsilon).\n$$",
+      "id": "query-count-upper-bound",
+      "lean_fragment": "          (N : ℝ) ≤ C * (δ⁻¹ * Real.log (ε⁻¹)) ∧\n            OrdinaryFractionalEvolution.Successful W negative t δ ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the circuit model of Definition 1 with each controlled query replaced by a direct call to the oracle or its adjoint. An ordinary query with sign $\\sigma\\in\\{-1,+1\\}$ is $Q_\\sigma(U)=I_{m+1}\\otimes U^\\sigma$, with $U^{-1}=U^\\dagger$.",
+      "id": "ordinary-signed-slots",
+      "lean_fragment": "def OrdinaryFractionalEvolution.query {d : ℕ} (negative : Bool)\n    (U : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  if negative then U.conjTranspose else U\n\ndef OrdinaryFractionalEvolution.run {d m N : ℕ}\n    (W : Fin (N + 1) → Matrix.unitaryGroup (Fin (m + 1) × Fin d) ℂ)\n    (negative : Fin N → Bool) (U : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin (m + 1) × Fin d) (Fin (m + 1) × Fin d) ℂ :=\n  (List.ofFn (fun j : Fin N => j)).foldl\n    (fun acc j => (W j.succ).val *\n      ((1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ) ⊗ₖ\n        OrdinaryFractionalEvolution.query (negative j) U) * acc)\n    (W 0).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $N$-query circuit has fixed signs $\\sigma_1,\\ldots,\\sigma_N$ and fixed unitaries $W_0,\\ldots,W_N$ on $\\mathbb C^{m+1}\\otimes\\mathbb C^d$. Its product is $A_U=W_N Q_{\\sigma_N}(U)\\cdots W_1 Q_{\\sigma_1}(U) W_0$, with $A_U=W_0$ when $N=0$.",
+      "id": "fixed-gates-and-ordered-product",
+      "lean_fragment": "def OrdinaryFractionalEvolution.run {d m N : ℕ}\n    (W : Fin (N + 1) → Matrix.unitaryGroup (Fin (m + 1) × Fin d) ℂ)\n    (negative : Fin N → Bool) (U : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin (m + 1) × Fin d) (Fin (m + 1) × Fin d) ℂ :=\n  (List.ofFn (fun j : Fin N => j)).foldl\n    (fun acc j => (W j.succ).val *\n      ((1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ) ⊗ₖ\n        OrdinaryFractionalEvolution.query (negative j) U) * acc)\n    (W 0).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every Hermitian $H$ on $\\mathbb C^d$ with spectrum in $[\\delta,2\\pi)$ and every $U=\\exp(iH)$, the circuit satisfies",
+      "id": "hermitian-spectral-promise",
+      "lean_fragment": "def OrdinaryFractionalEvolution.Successful {d m N : ℕ}\n    (W : Fin (N + 1) → Matrix.unitaryGroup (Fin (m + 1) × Fin d) ℂ)\n    (negative : Fin N → Bool) (t δ ε : ℝ) : Prop :=\n  ∀ (U H : Matrix (Fin d) (Fin d) ℂ),\n    U = NormedSpace.exp (Complex.I • H) →\n    H.IsHermitian →\n    (∀ x : ℝ, x ∈ spectrum ℝ H → δ ≤ x ∧ x < 2 * Real.pi) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initialization isometry is $J\\psi=\\lvert0\\rangle\\otimes\\psi$. Compare the channels on the full output space, including the workspace, as in Appendix B. For an isometry $K$, write $\\operatorname{Ad}_K(X)=KXK^\\dagger$.",
+      "id": "initialized-full-output",
+      "lean_fragment": "def OrdinaryFractionalEvolution.initialization (d m : ℕ) :\n    Matrix (Fin (m + 1) × Fin d) (Fin d) ℂ :=\n  fun p j => if p.1 = 0 ∧ p.2 = j then 1 else 0\n\ndef OrdinaryFractionalEvolution.Successful {d m N : ℕ}\n    (W : Fin (N + 1) → Matrix.unitaryGroup (Fin (m + 1) × Fin d) ℂ)\n    (negative : Fin N → Bool) (t δ ε : ℝ) : Prop :=\n  ∀ (U H : Matrix (Fin d) (Fin d) ℂ),\n    U = NormedSpace.exp (Complex.I • H) →\n    H.IsHermitian →\n    (∀ x : ℝ, x ∈ spectrum ℝ H → δ ≤ x ∧ x < 2 * Real.pi) →\n    OrdinaryFractionalEvolution.diamondNorm\n      (OrdinaryFractionalEvolution.conj\n          (OrdinaryFractionalEvolution.run W negative U *\n            OrdinaryFractionalEvolution.initialization d m) -\n        OrdinaryFractionalEvolution.conj\n          (OrdinaryFractionalEvolution.initialization d m *\n            NormedSpace.exp (((t : ℂ) * Complex.I) • H))) ≤ ENNReal.ofReal ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every Hermitian $H$ on $\\mathbb C^d$ with spectrum in $[\\delta,2\\pi)$ and every $U=\\exp(iH)$, the circuit satisfies\n$$\n\\left\\|\\operatorname{Ad}_{A_UJ}-\\operatorname{Ad}_{J\\exp(itH)}\\right\\|_\\diamond\n\\le \\varepsilon.\n$$\nThe same circuit must work for all such pairs $(U,H)$ with the given $t,\\delta,\\varepsilon,d$. The constant is independent of the dimension and of all three parameters. The logarithm is natural.",
+      "id": "uniform-channel-error",
+      "lean_fragment": "def OrdinaryFractionalEvolution.Successful {d m N : ℕ}\n    (W : Fin (N + 1) → Matrix.unitaryGroup (Fin (m + 1) × Fin d) ℂ)\n    (negative : Fin N → Bool) (t δ ε : ℝ) : Prop :=\n  ∀ (U H : Matrix (Fin d) (Fin d) ℂ),\n    U = NormedSpace.exp (Complex.I • H) →\n    H.IsHermitian →\n    (∀ x : ℝ, x ∈ spectrum ℝ H → δ ≤ x ∧ x < 2 * Real.pi) →\n    OrdinaryFractionalEvolution.diamondNorm\n      (OrdinaryFractionalEvolution.conj\n          (OrdinaryFractionalEvolution.run W negative U *\n            OrdinaryFractionalEvolution.initialization d m) -\n        OrdinaryFractionalEvolution.conj\n          (OrdinaryFractionalEvolution.initialization d m *\n            NormedSpace.exp (((t : ℂ) * Complex.I) • H))) ≤ ENNReal.ofReal ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The unhalved diamond norm of a difference of channels $\\Phi$ is\n$$\n\\|\\Phi\\|_\\diamond =\n\\sup_{\\substack{\\rho\\succeq0\\\\ \\operatorname{Tr}\\rho=1}}\n\\|(\\Phi\\otimes\\operatorname{id}_{R})(\\rho)\\|_1,\n\\qquad R=\\mathbb C^d .\n$$\nHere $\\rho$ is on $\\mathbb C^d\\otimes R$ and $\\|\\cdot\\|_1$ is the trace norm.",
+      "id": "unhalved-stabilized-diamond-norm",
+      "lean_fragment": "noncomputable def OrdinaryFractionalEvolution.kron\n    {A B C D R : Type*} [Fintype A] [DecidableEq A] [Fintype B]\n    [Fintype C] [Fintype D] [DecidableEq C] [CommSemiring R]\n    (M₁ : OrdinaryFractionalEvolution.MatrixMap A B R)\n    (M₂ : OrdinaryFractionalEvolution.MatrixMap C D R) :\n    OrdinaryFractionalEvolution.MatrixMap (A × C) (B × D) R :=\n  let h₁ := LinearMap.toMatrix\n    (Module.Basis.tensorProduct (Matrix.stdBasis R A A) (Matrix.stdBasis R C C))\n    (Module.Basis.tensorProduct (Matrix.stdBasis R B B) (Matrix.stdBasis R D D))\n    (TensorProduct.map M₁ M₂)\n  let r₁ := Equiv.prodProdProdComm B B D D\n  let r₂ := Equiv.prodProdProdComm A A C C\n  let h₂ := Matrix.reindex r₁ r₂ h₁\n  Matrix.toLin (Matrix.stdBasis R (A × C) (A × C)) (Matrix.stdBasis R (B × D) (B × D)) h₂\n\nnoncomputable def OrdinaryFractionalEvolution.traceNorm {m n R : Type*}\n    [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=\n  open Classical MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\nnoncomputable def OrdinaryFractionalEvolution.conj\n    {A B R : Type*} [Fintype A] [DecidableEq A] [Star R] [CommSemiring R]\n    (M : Matrix B A R) : OrdinaryFractionalEvolution.MatrixMap A B R where\n  toFun X := M * X * M.conjTranspose\n  map_add' X Y := by rw [Matrix.mul_add, Matrix.add_mul]\n  map_smul' r X := by rw [RingHom.id_apply, Matrix.mul_smul, Matrix.smul_mul]\n\n/-- Unhalved diamond norm on channel differences, using an input-sized reference. -/\nnoncomputable def OrdinaryFractionalEvolution.diamondNorm\n    {A B : Type} [Fintype A] [DecidableEq A] [Fintype B]\n    (φ : OrdinaryFractionalEvolution.MatrixMap A B ℂ) : ℝ≥0∞ :=\n  sSup {r | ∃ ρ : Matrix (A × A) (A × A) ℂ,\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧\n      r = ENNReal.ofReal (OrdinaryFractionalEvolution.traceNorm\n        (OrdinaryFractionalEvolution.kron φ\n          (LinearMap.id : OrdinaryFractionalEvolution.MatrixMap A A ℂ) ρ))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Anthony Yuezhang Liu, Adam Wesołowski, Jayne Thompson, Mile Gu and Lirandë Pira. Optimal query complexity for fractional quantum evolution. arXiv:2610.01940v1, 1 October 2026. Section V, p. 7, unnumbered paragraph “Uncontrolled access”. See Theorem 1, Definitions 1–3, and Appendix B, Eq. (B2), for the bound and the model. The authors write, “It is unclear whether the matching upper bound survives without controlled access.”",
+      "id": "original-question-and-direction",
+      "lean_fragment": "/-- The positive answer to the uncontrolled-access question in Section V. -/\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ (t δ ε : ℝ), 0 < t → t < 1 → 0 < δ → δ < 1 → 0 < ε → ε < 1 / 2 →\n      ∀ d : ℕ, 0 < d →\n        ∃ (m N : ℕ)\n          (W : Fin (N + 1) → Matrix.unitaryGroup (Fin (m + 1) × Fin d) ℂ)\n          (negative : Fin N → Bool),\n          (N : ℝ) ≤ C * (δ⁻¹ * Real.log (ε⁻¹)) ∧\n            OrdinaryFractionalEvolution.Successful W negative t δ ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d560e16b899fc72f48277747963ad9ab595851f7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target specifies a universal query constant, fixed query signs and interleaved unitary gates, and accuracy on the full initialized output in the diamond norm. The cited Trureturing theorem refutes this upper bound.",
+      "credit": "Anthony Yuezhang Liu, Adam Wesołowski, Jayne Thompson, Mile Gu and Lirandë Pira posed the question in the uncontrolled access paragraph of Section Five on page seven. Gilyén, Su, Low and Wiebe supplied the controlled query construction. Motlagh and Wiebe supplied the spectral convention. Trureturing provides the subsequent formal refutation.",
+      "motivation": "Fractional quantum evolution depends on the chosen spectral branch. The authors ask whether direct calls to an unknown unitary and its adjoint can match the controlled query upper bound uniformly for all admissible oracles.",
+      "statement": "Theorem 1 gives a uniform query upper bound with controlled access. With ordinary access, does there exist a real constant $C>0$ such that, for every $0<t<1$, $0<\\delta<1$, $0<\\varepsilon<1/2$ and positive integer $d$, there are nonnegative integers $m,N$ and a fixed ordinary-query circuit meeting both requirements below?\n\nThe query count satisfies\n$$\nN\\le C\\,\\delta^{-1}\\log(1/\\varepsilon).\n$$\nFor every Hermitian $H$ on $\\mathbb C^d$ with spectrum in $[\\delta,2\\pi)$ and every $U=\\exp(iH)$, the circuit satisfies\n$$\n\\left\\|\\operatorname{Ad}_{A_UJ}-\\operatorname{Ad}_{J\\exp(itH)}\\right\\|_\\diamond\n\\le \\varepsilon.\n$$\nThe same circuit must work for all such pairs $(U,H)$ with the given $t,\\delta,\\varepsilon,d$. The constant is independent of the dimension and of all three parameters. The logarithm is natural.",
+      "title": "Query complexity of fractional quantum evolution with ordinary oracle access"
+    },
+    "zh": {
+      "contribution": "冻结命题明确了统一查询常数、固定的查询符号和穿插酉门，以及完整初始化输出的钻石范数误差。所引的 Trureturing 定理否证该上界。",
+      "credit": "Anthony Yuezhang Liu、Adam Wesołowski、Jayne Thompson、Mile Gu 和 Lirandë Pira 在论文第七页第五节的非受控访问段落提出此问。受控查询构造归于 Gilyén、Su、Low 和 Wiebe，谱分支约定源自 Motlagh 和 Wiebe。后续形式化否证归于 Trureturing。",
+      "motivation": "分数量子演化依赖指定的谱分支。论文作者问，只允许直接调用未知酉预言机及其伴随时，能否对所有符合谱承诺的预言机一致达到受控查询上界。",
+      "statement": "定理 1 给出了受控访问下的一致查询上界。改用普通访问后，是否存在实常数 $C>0$，使得对任意 $0<t<1$、$0<\\delta<1$、$0<\\varepsilon<1/2$ 和正整数 $d$，都存在非负整数 $m,N$ 及一个满足下列两个条件的固定普通查询电路？\n\n查询次数满足\n$$\nN\\le C\\,\\delta^{-1}\\log(1/\\varepsilon).\n$$\n对 $\\mathbb C^d$ 上谱包含于 $[\\delta,2\\pi)$ 的每个厄米矩阵 $H$，取 $U=\\exp(iH)$，电路满足\n$$\n\\left\\|\\operatorname{Ad}_{A_UJ}-\\operatorname{Ad}_{J\\exp(itH)}\\right\\|_\\diamond\n\\le \\varepsilon.\n$$\n对于给定的 $t,\\delta,\\varepsilon,d$，同一个电路必须适用于所有这些 $(U,H)$。常数与维数及这三个参数均无关。对数为自然对数。",
+      "title": "普通预言机访问下分数量子演化的查询复杂度"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-202352-0B68-OrdinaryOracleFractionalQuantumEvolutionQueryBound",
+  "review_scope": {
+    "boundary_cases": "The lower spectral endpoint is included, the upper endpoint is excluded and all parameter endpoints are strict. At zero queries the sole operation is the first fixed gate. Workspace dimension one is permitted.",
+    "correspondence": {
+      "conclusion": "One positive real constant gives a uniform inverse-gap times logarithmic-in-inverse-tolerance query budget. The circuit chosen at each parameter triple and dimension must meet the full-output error tolerance for every admissible oracle and logarithm.",
+      "correspondence": "The target quantifies the constant first, then the parameters and dimension, then the circuit and query budget. The successful circuit predicate quantifies over the promised pairs and compares the two initialized conjugation maps on the full output.",
+      "definitions": "Definitions One through Three and Appendix B supply ordered unitary queries, the promised branch, initialized output isometries and diamond norm accuracy. Ordinary calls replace the controlled slots.",
+      "hypotheses": "Fractional time and the spectral gap are strictly between zero and one, tolerance is positive and strictly below one half, and the system dimension is positive. The oracle is the exponentiated imaginary multiple of a Hermitian matrix whose real spectrum lies on the prescribed half-open branch.",
+      "reviewer": "site-review-Ld1M1p-v3urLWlAr0xctvCJ2uAU9imlJom0o7vQjGRU",
+      "scope": "The statement formalizes the positive answer in the ordinary signed query model. Theorem One supplies the comparison rate. The separate Section Five questions and the lower bound are outside this assertion.",
+      "source_statement": "The uncontrolled access paragraph of Section Five on page seven asks whether the matching upper bound survives when the oracle and its adjoint are available as ordinary calls."
+    },
+    "dependencies": "The target imports Mathlib. Its definitions use finite complex matrices, Kronecker operations, the matrix exponential, the real spectrum, the continuous-functional-calculus square root and nonnegative extended real suprema.",
+    "domains": "Parameters are real, dimensions and query counts are natural with the system dimension positive, the workspace has one plus its natural parameter as dimension, and all matrices have complex entries.",
+    "nonvacuity": "A Hermitian matrix with all eigenvalues equal to the gap is admissible in every allowed dimension. A density matrix on a basis vector tensor a reference basis vector is available in each positive dimension.",
+    "preparer": "site-publication-d560e16b899fc72f48277747963ad9ab595851f7",
+    "reviewer": "site-review-Ld1M1p-v3urLWlAr0xctvCJ2uAU9imlJom0o7vQjGRU",
+    "source_sha256": "0a13eeee72252a22fb062c0bf6470bdd50db1d62017a88dcba3a576056c50ce6",
+    "target_digest": "db0e8245f9b419cf8f2691a57bc3c0a6619cc9f960dd510111088c666beb01dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anthony Yuezhang Liu",
+      "Adam Wesołowski",
+      "Jayne Thompson",
+      "Mile Gu",
+      "Lirandë Pira"
+    ],
+    "locator": "Section V, p. 7, unnumbered paragraph “Uncontrolled access”. See Theorem 1, Definitions 1–3, and Appendix B, Eq. (B2), for the bound and the model.",
+    "path": "README.md",
+    "prior_credit": "Liu, Wesołowski, Thompson, Gu and Pira pose the uncontrolled-access question. The controlled-query benchmark is due to Gilyén, Su, Low and Wiebe. The spectral convention follows Motlagh and Wiebe. The source cites Araújo, Feix, Costa and Brukner and Gavorová, Seidel and Touati for earlier control obstructions. The cited Trureturing theorem uses global-phase insensitivity to refute the uniform bound for the prescribed fractional branch.",
+    "revision": "d560e16b899fc72f48277747963ad9ab595851f7",
+    "sha256": "0a13eeee72252a22fb062c0bf6470bdd50db1d62017a88dcba3a576056c50ce6"
+  },
+  "source_digest": "0a13eeee72252a22fb062c0bf6470bdd50db1d62017a88dcba3a576056c50ce6",
+  "sources": {
+    "README.md": {
+      "sha256": "0a13eeee72252a22fb062c0bf6470bdd50db1d62017a88dcba3a576056c50ce6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder ENNReal Kronecker MatrixOrder\n\nabbrev OrdinaryFractionalEvolution.MatrixMap (A B R : Type*) [Semiring R] :=\n  Matrix A A R →ₗ[R] Matrix B B R\n\n/- The tensor product of matrix maps, with rows and columns indexed by the\n   corresponding pairs of systems. -/\nnoncomputable def OrdinaryFractionalEvolution.kron\n    {A B C D R : Type*} [Fintype A] [DecidableEq A] [Fintype B]\n    [Fintype C] [Fintype D] [DecidableEq C] [CommSemiring R]\n    (M₁ : OrdinaryFractionalEvolution.MatrixMap A B R)\n    (M₂ : OrdinaryFractionalEvolution.MatrixMap C D R) :\n    OrdinaryFractionalEvolution.MatrixMap (A × C) (B × D) R :=\n  let h₁ := LinearMap.toMatrix\n    (Module.Basis.tensorProduct (Matrix.stdBasis R A A) (Matrix.stdBasis R C C))\n    (Module.Basis.tensorProduct (Matrix.stdBasis R B B) (Matrix.stdBasis R D D))\n    (TensorProduct.map M₁ M₂)\n  let r₁ := Equiv.prodProdProdComm B B D D\n  let r₂ := Equiv.prodProdProdComm A A C C\n  let h₂ := Matrix.reindex r₁ r₂ h₁\n  Matrix.toLin (Matrix.stdBasis R (A × C) (A × C)) (Matrix.stdBasis R (B × D) (B × D)) h₂\n\nnoncomputable def OrdinaryFractionalEvolution.traceNorm {m n R : Type*}\n    [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=\n  open Classical MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\nnoncomputable def OrdinaryFractionalEvolution.conj\n    {A B R : Type*} [Fintype A] [DecidableEq A] [Star R] [CommSemiring R]\n    (M : Matrix B A R) : OrdinaryFractionalEvolution.MatrixMap A B R where\n  toFun X := M * X * M.conjTranspose\n  map_add' X Y := by rw [Matrix.mul_add, Matrix.add_mul]\n  map_smul' r X := by rw [RingHom.id_apply, Matrix.mul_smul, Matrix.smul_mul]\n\n/-- Unhalved diamond norm on channel differences, using an input-sized reference. -/\nnoncomputable def OrdinaryFractionalEvolution.diamondNorm\n    {A B : Type} [Fintype A] [DecidableEq A] [Fintype B]\n    (φ : OrdinaryFractionalEvolution.MatrixMap A B ℂ) : ℝ≥0∞ :=\n  sSup {r | ∃ ρ : Matrix (A × A) (A × A) ℂ,\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧\n      r = ENNReal.ofReal (OrdinaryFractionalEvolution.traceNorm\n        (OrdinaryFractionalEvolution.kron φ\n          (LinearMap.id : OrdinaryFractionalEvolution.MatrixMap A A ℂ) ρ))}\n\ndef OrdinaryFractionalEvolution.query {d : ℕ} (negative : Bool)\n    (U : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  if negative then U.conjTranspose else U\n\ndef OrdinaryFractionalEvolution.run {d m N : ℕ}\n    (W : Fin (N + 1) → Matrix.unitaryGroup (Fin (m + 1) × Fin d) ℂ)\n    (negative : Fin N → Bool) (U : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin (m + 1) × Fin d) (Fin (m + 1) × Fin d) ℂ :=\n  (List.ofFn (fun j : Fin N => j)).foldl\n    (fun acc j => (W j.succ).val *\n      ((1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ) ⊗ₖ\n        OrdinaryFractionalEvolution.query (negative j) U) * acc)\n    (W 0).val\n\ndef OrdinaryFractionalEvolution.initialization (d m : ℕ) :\n    Matrix (Fin (m + 1) × Fin d) (Fin d) ℂ :=\n  fun p j => if p.1 = 0 ∧ p.2 = j then 1 else 0\n\ndef OrdinaryFractionalEvolution.Successful {d m N : ℕ}\n    (W : Fin (N + 1) → Matrix.unitaryGroup (Fin (m + 1) × Fin d) ℂ)\n    (negative : Fin N → Bool) (t δ ε : ℝ) : Prop :=\n  ∀ (U H : Matrix (Fin d) (Fin d) ℂ),\n    U = NormedSpace.exp (Complex.I • H) →\n    H.IsHermitian →\n    (∀ x : ℝ, x ∈ spectrum ℝ H → δ ≤ x ∧ x < 2 * Real.pi) →\n    OrdinaryFractionalEvolution.diamondNorm\n      (OrdinaryFractionalEvolution.conj\n          (OrdinaryFractionalEvolution.run W negative U *\n            OrdinaryFractionalEvolution.initialization d m) -\n        OrdinaryFractionalEvolution.conj\n          (OrdinaryFractionalEvolution.initialization d m *\n            NormedSpace.exp (((t : ℂ) * Complex.I) • H))) ≤ ENNReal.ofReal ε\n\n/-- The positive answer to the uncontrolled-access question in Section V. -/\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ (t δ ε : ℝ), 0 < t → t < 1 → 0 < δ → δ < 1 → 0 < ε → ε < 1 / 2 →\n      ∀ d : ℕ, 0 < d →\n        ∃ (m N : ℕ)\n          (W : Fin (N + 1) → Matrix.unitaryGroup (Fin (m + 1) × Fin d) ℂ)\n          (negative : Fin N → Bool),\n          (N : ℝ) ≤ C * (δ⁻¹ * Real.log (ε⁻¹)) ∧\n            OrdinaryFractionalEvolution.Successful W negative t δ ε\n",
+    "state": "preparing",
+    "target_digest": "db0e8245f9b419cf8f2691a57bc3c0a6619cc9f960dd510111088c666beb01dc"
+  },
+  "target_id": "proposition"
+}
