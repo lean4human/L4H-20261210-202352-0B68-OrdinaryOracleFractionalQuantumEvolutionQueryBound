@@ -24,6 +24,30 @@
           "value": "该问题检验取消受控访问后，受控查询模型中的最优上界能否继续成立，同时要求同一个电路对所有满足谱承诺的预言机一致实现指定分支上的分数演化。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower spectral endpoint is included, the upper endpoint is excluded and all parameter endpoints are strict. At zero queries the sole operation is the first fixed gate. Workspace dimension one is permitted.",
+        "correspondence": {
+          "conclusion": "One positive real constant gives a uniform inverse-gap times logarithmic-in-inverse-tolerance query budget. The circuit chosen at each parameter triple and dimension must meet the full-output error tolerance for every admissible oracle and logarithm.",
+          "correspondence": "The target quantifies the constant first, then the parameters and dimension, then the circuit and query budget. The successful circuit predicate quantifies over the promised pairs and compares the two initialized conjugation maps on the full output.",
+          "definitions": "Definitions One through Three and Appendix B supply ordered unitary queries, the promised branch, initialized output isometries and diamond norm accuracy. Ordinary calls replace the controlled slots.",
+          "hypotheses": "Fractional time and the spectral gap are strictly between zero and one, tolerance is positive and strictly below one half, and the system dimension is positive. The oracle is the exponentiated imaginary multiple of a Hermitian matrix whose real spectrum lies on the prescribed half-open branch.",
+          "reviewer": "site-review-Ld1M1p-v3urLWlAr0xctvCJ2uAU9imlJom0o7vQjGRU",
+          "scope": "The statement formalizes the positive answer in the ordinary signed query model. Theorem One supplies the comparison rate. The separate Section Five questions and the lower bound are outside this assertion.",
+          "source_statement": "The uncontrolled access paragraph of Section Five on page seven asks whether the matching upper bound survives when the oracle and its adjoint are available as ordinary calls."
+        },
+        "dependencies": "The target imports Mathlib. Its definitions use finite complex matrices, Kronecker operations, the matrix exponential, the real spectrum, the continuous-functional-calculus square root and nonnegative extended real suprema.",
+        "domains": "Parameters are real, dimensions and query counts are natural with the system dimension positive, the workspace has one plus its natural parameter as dimension, and all matrices have complex entries.",
+        "evidence": {
+          "audit_sha256": "583c58c16bbc410f455126a59fd2a898354063f0ec9e53a5a4fa249f1472fecb",
+          "owner_pull_request": 2,
+          "proposal_sha256": "0c97d770648410f398fb6dd447caf7233d130c0b78bf75ddc066308e1a528aa6"
+        },
+        "nonvacuity": "A Hermitian matrix with all eigenvalues equal to the gap is admissible in every allowed dimension. A density matrix on a basis vector tensor a reference basis vector is available in each positive dimension.",
+        "preparer": "site-publication-d560e16b899fc72f48277747963ad9ab595851f7",
+        "reviewer": "site-review-Ld1M1p-v3urLWlAr0xctvCJ2uAU9imlJom0o7vQjGRU",
+        "source_sha256": "0a13eeee72252a22fb062c0bf6470bdd50db1d62017a88dcba3a576056c50ce6",
+        "target_digest": "db0e8245f9b419cf8f2691a57bc3c0a6619cc9f960dd510111088c666beb01dc"
+      },
       "source": {
         "authors": [
           "Anthony Yuezhang Liu",
@@ -38,7 +62,7 @@
         "revision": "d560e16b899fc72f48277747963ad9ab595851f7",
         "sha256": "0a13eeee72252a22fb062c0bf6470bdd50db1d62017a88dcba3a576056c50ce6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "db0e8245f9b419cf8f2691a57bc3c0a6619cc9f960dd510111088c666beb01dc"
     }
   }
