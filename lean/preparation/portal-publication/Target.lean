@@ -1,7 +1,7 @@
 import Mathlib
 
 open Matrix
-open scoped ComplexOrder Kronecker MatrixOrder
+open scoped ComplexOrder ENNReal Kronecker MatrixOrder
 
 abbrev OrdinaryFractionalEvolution.MatrixMap (A B R : Type*) [Semiring R] :=
   Matrix A A R →ₗ[R] Matrix B B R
@@ -25,7 +25,7 @@ noncomputable def OrdinaryFractionalEvolution.kron
 
 noncomputable def OrdinaryFractionalEvolution.traceNorm {m n R : Type*}
     [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=
-  open MatrixOrder in
+  open Classical MatrixOrder in
   RCLike.re (CFC.sqrt (Aᴴ * A)).trace
 
 noncomputable def OrdinaryFractionalEvolution.conj

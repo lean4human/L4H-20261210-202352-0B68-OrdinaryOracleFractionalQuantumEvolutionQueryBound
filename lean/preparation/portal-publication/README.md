@@ -37,3 +37,28 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \qquad R=\mathbb C^d .
     $$
     Here $\rho$ is on $\mathbb C^d\otimes R$ and $\|\cdot\|_1$ is the trace norm.
+
+## Source attribution
+
+Authors: Anthony Yuezhang Liu, Adam Wesołowski, Jayne Thompson, Mile Gu, Lirandë Pira
+
+Location: Section V, p. 7, unnumbered paragraph “Uncontrolled access”. See Theorem 1, Definitions 1–3, and Appendix B, Eq. (B2), for the bound and the model.
+
+Liu, Wesołowski, Thompson, Gu and Pira pose the uncontrolled-access question. The controlled-query benchmark is due to Gilyén, Su, Low and Wiebe. The spectral convention follows Motlagh and Wiebe. The source cites Araújo, Feix, Costa and Brukner and Gavorová, Seidel and Touati for earlier control obstructions. The cited Trureturing theorem uses global-phase insensitivity to refute the uniform bound for the prescribed fractional branch.
+
+Previous manuscript commit: `341507a47d3c28c1ef44530ee592d5f76e7aecdd`
+
+## 中文题面
+
+定理 1 给出了受控访问下的一致查询上界。改用普通访问后，是否存在实常数 $C>0$，使得对任意 $0<t<1$、$0<\delta<1$、$0<\varepsilon<1/2$ 和正整数 $d$，都存在非负整数 $m,N$ 及一个满足下列两个条件的固定普通查询电路？
+
+查询次数满足
+$$
+N\le C\,\delta^{-1}\log(1/\varepsilon).
+$$
+对 $\mathbb C^d$ 上谱包含于 $[\delta,2\pi)$ 的每个厄米矩阵 $H$，取 $U=\exp(iH)$，电路满足
+$$
+\left\|\operatorname{Ad}_{A_UJ}-\operatorname{Ad}_{J\exp(itH)}\right\|_\diamond
+\le \varepsilon.
+$$
+对于给定的 $t,\delta,\varepsilon,d$，同一个电路必须适用于所有这些 $(U,H)$。常数与维数及这三个参数均无关。对数为自然对数。
